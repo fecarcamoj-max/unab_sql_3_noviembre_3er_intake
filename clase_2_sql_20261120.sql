@@ -199,10 +199,73 @@ select distinct * from persona;
 select distinct nombre from persona;
 
 #Order By = Ordenar los resultados por una col en específico.
+#Ordenar por id de manera ascendente.
+select * from persona order by id; #asc
+#Ordenar por id de manera descendente.
+select * from persona order by id desc;
+# Mostrar a las personas por orden alfabético ascendente.
+select * from persona order by nombre asc;
+# Mostrar a las personas por order nacimiento (mayor a menor).
+select * from persona order by fecha_nacimiento desc;
 
+# Caso real: Traer solo a la última persona registrada.
+select * from persona order by id desc limit 1;
+
+
+# Operaciones reemplazo, concatenado.
+#Mostrar a las personas con nombre y apellido en un campo.
+select CONCAT(nombre, " ", apellido) as nombrecompleto 
+from persona;
+# Reemplazo:
+# Caso: Reemplaza la a por un 4 Y no muestres los nulos
+# ni repeticiones.
+select DISTINCT
+	replace(
+		replace(nombre, "a", "4"), "i", "2") 
+from persona where nombre is not null;
+
+# Muestra los nombres sin repetir, y cuenta cuantas veces están 
+# repetidos....
+select * from persona;
+# Traer el primer nombre, más el conteo de todos los registros.
+# Analítica: Por lo general es un error.
+# Otros SGBD, no permiten esta consulta
+select nombre, count(*) from persona;
 
 
 # GROUP BY - Agrupación.
+# Muestra los nombres sin repetir, y cuenta cuantas veces están 
+# repetidos....
+select nombre, count(*) from persona 
+group by nombre;
+
+# Muestra los nombres sin repetir, y cuenta cuantas veces están 
+# repetidos, muestra el id máximo, el id mínimo
+# el promedio del id, suma de los ides ....
+select nombre, count(id), max(id), min(id), avg(id), sum(id) 
+from persona 
+group by nombre;
+
+# Aplicar filtros sobre las operaciones de agrupación.
+# Caso, Mostrar solo al nombre que se repite más de una vez.
+# Respuesta: HAVING 
+select 
+nombre, count(id)
+from persona
+#filtro de las columnas -> WHERE.
+group by nombre 
+#Filtro después de la agrupación.
+having COUNT(id) > 1;
+
+##### MYSQL / MARIADB, Totales... WITH ROLLUP -> exclusivo del curso.
+select nombre, count(id), sum(id)
+from persona
+group by nombre 
+with rollup # después del group by y antes del having
+having sum(id) > 10
+;
+
+
 
 
 
