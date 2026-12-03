@@ -73,21 +73,73 @@ on p1.ciudad = p2.ciudad
 where p1.id_persona != p2.id_persona;
 
 # Operador Sindical : Union...
+# Union: Existan la misma cantidad de columnas en las tablas.
+select id_persona, nombre from persona
+union 
+select id_persona, id_producto from ventas;
 
-# Unir dos tablas y sacar los duplicados. 
+#Union, elimina los duplicados fila completa.
+select * from persona 
+union
+select * from persona;
 
-# Union ALL
+# Union ALL: Siempre y cuando tengan la misma cantidad de columnas
+# NO elimina los duplicados a diferencia de UNION (solo)
+select * from persona 
+union all 
+select * from persona;
 
-# Muestra a las personas QUE NO TENGAN VENTAS.
-	
+# Pregunta ejemplo: Muestra a las personas QUE NO TENGAN VENTAS.
+
+select * from persona 
+left join ventas on persona.id_persona = ventas.id_persona
+where ventas.id_venta is NULL
+; 
+
 # Creación de vistas y tablas respaldos
 
-# Consultas Anidadas:::::
+# Pregunta ejemplo: Muestra a las personas QUE NO TENGAN VENTAS.
+
+select * from persona 
+left join ventas on persona.id_persona = ventas.id_persona
+where ventas.id_venta is NULL
+; 
+
+create view personas_sin_ventas AS
+select persona.id_persona, persona.nombre, persona.ciudad 
+from persona 
+left join ventas on persona.id_persona = ventas.id_persona
+where ventas.id_venta is null;
+
+select * from PERSONAS_SIN_VENTAS;
+
+# Tablas Respaldos::::
+create table ventas_respaldo as
+select * from ventas;
+
+select * from ventas_respaldo  ;
+
+create table unab_sql.ventas_02122026 as
+select * from clase_sql.ventas;
+
+# Consultas Anidadas::::: SubConsultas
+
+select * from 
+(select id_persona, nombre from persona) as a;
+
+# Muestra a las personas QUE NO TENGAN VENTAS.
+
+select * from PERSONA;
+select * from ventas where id_persona = 9; # La perosna 9 no tiene ventas.
+
+select * from persona 
+where persona.id_persona not in (
+	select distinct id_persona from  
+);
 
 # JOIN Consulta anidada::
 
+# JOIN A 3 TABLAS.
 
-# Creación de vista::::
-	
 # Optimización de consultas con índices.
 
