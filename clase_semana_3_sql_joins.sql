@@ -169,11 +169,23 @@ on i.id_producto = v.id_producto
 group by categoria order by categoria asc
 ;
 
-
-
-
-
 # JOIN A 3 TABLAS.
+select * from ventas;
+select * from inventario;
+select * from persona;
+
+# Caso es: Mostrar la persona, la venta, y el detalle de lo comprado.
+select 
+p.nombre, p.correo, 
+i.nombre_producto , i.precio, i.stock,
+v.cantidad, v.fecha_venta, v.id_venta
+from ventas as v
+left join persona as p on p.id_persona = v.id_persona 
+inner join inventario as i on i.id_producto = v.id_producto 
+;
+
+
+
 
 # Optimización de consultas con índices.
 
