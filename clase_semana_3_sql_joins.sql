@@ -184,6 +184,22 @@ left join persona as p on p.id_persona = v.id_persona
 inner join inventario as i on i.id_producto = v.id_producto 
 ;
 
+# Cuántas personas compraron X producto, poner el nombre del producto
+# porque el gerente no conoce todos los ides o SKU de producto, y
+# solo en su sucursal "Santiago".
+#Paso 1:
+select id_producto, count(id_persona), sum(cantidad), avg(cantidad)
+from ventas group by id_producto;
+# Paso 2:
+select i.nombre_producto , count(v.id_persona), sum(cantidad)
+, avg(cantidad)
+from ventas as v
+left join persona as p on p.id_persona = v.id_persona 
+inner join inventario as i on i.id_producto = v.id_producto 
+where p.ciudad = "Santiago"
+group by v.id_producto
+;
+select * from persona;
 
 
 
