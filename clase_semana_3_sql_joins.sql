@@ -138,6 +138,40 @@ where persona.id_persona not in (
 );
 
 # JOIN Consulta anidada::
+select * from ventas;
+select * from inventario;
+select * from persona;
+
+# Mostrar las ventas con su categoría.
+
+select * from ventas as v
+inner join  
+(select id_producto, categoria from inventario)
+as i on i.id_producto = v.id_producto 
+;
+
+# El total de "CANTIDAD" ventas por categoría.
+# Paso 1.
+select * from ventas as v
+inner join 
+(select id_producto, categoria, precio from inventario) as i
+on i.id_producto = v.id_producto;
+#Paso 2.
+select  
+categoria, 
+sum(cantidad) as total_cantidad,
+sum(precio * cantidad) as total_venta_neto,
+sum(precio * cantidad) * 1.19 as total_venta_iva
+from ventas as v
+inner join 
+(select id_producto, categoria, precio from inventario) as i
+on i.id_producto = v.id_producto
+group by categoria order by categoria asc
+;
+
+
+
+
 
 # JOIN A 3 TABLAS.
 
