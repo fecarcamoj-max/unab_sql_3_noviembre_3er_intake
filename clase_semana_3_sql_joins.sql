@@ -199,9 +199,40 @@ inner join inventario as i on i.id_producto = v.id_producto
 where p.ciudad = "Santiago"
 group by v.id_producto
 ;
-select * from persona;
-
-
 
 # Optimización de consultas con índices.
+select * from persona;
+select * from inventario; ### Vamos a insertar millones de productos.
+show columns from inventario;
+
+
+# Revisión de inventario::::
+
+select count(*) from inventario;
+select count(id_producto) from inventario;
+
+select * from inventario order by id_producto desc;
+
+select * from inventario where 
+nombre_producto = "Mouse Logitech v2 1669";
+
+# índices -> libros -> 1 Portada -> índice...
+# referencia/ubicación/ -> contenido.
+# Indexar los registros de la columna nombre_producto
+# Objetivo: Búsqueda sea más rápida.
+
+#Estructura de la consulta : DDL
+# create index nombre_indice references tabla(columna) # 11 SEGUNDOS TIEMPO DE BUSQUEDA ANTES
+create index indice_nombre_producto on inventario(nombre_producto);
+# Texto : Máximo un varchar(255)
+# Números.
+# Fechas.
+show columns from INVENTARIO;
+#alter table inventario modify column nombre_producto varchar(255);
+# CREATE TABLE RESPALDO AS SELECT * FROM INVENTARIO;
+
+
+
+
+
 
