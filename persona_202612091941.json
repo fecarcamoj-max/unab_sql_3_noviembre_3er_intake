@@ -1,0 +1,84 @@
+{
+"persona": [
+	{
+		"id" : 2,
+		"nombre" : "Raul",
+		"apellido" : "Ezter",
+		"fecha_nacimiento" : "1995-03-02",
+		"apodo" : "raulito",
+		"pais" : "CL",
+		"ultimo_acceso" : null
+	},
+	{
+		"id" : 9,
+		"nombre" : "Felipe",
+		"apellido" : "Cárcamo",
+		"fecha_nacimiento" : "1993-04-26",
+		"apodo" : "felipeacj",
+		"pais" : "CL",
+		"ultimo_acceso" : null
+	},
+	{
+		"id" : 10,
+		"nombre" : "fabian",
+		"apellido" : "cst",
+		"fecha_nacimiento" : "2026-01-01",
+		"apodo" : "fb",
+		"pais" : "CL",
+		"ultimo_acceso" : null
+	},
+	{
+		"id" : 11,
+		"nombre" : "valentina",
+		"apellido" : "prd",
+		"fecha_nacimiento" : "1990-01-01",
+		"apodo" : "vl",
+		"pais" : "CL",
+		"ultimo_acceso" : null
+	},
+	{
+		"id" : 12,
+		"nombre" : "marta",
+		"apellido" : "vera",
+		"fecha_nacimiento" : "1950-06-25",
+		"apodo" : "mt",
+		"pais" : "CL",
+		"ultimo_acceso" : null
+	},
+	{
+		"id" : 14,
+		"nombre" : null,
+		"apellido" : null,
+		"fecha_nacimiento" : null,
+		"apodo" : "raulito2",
+		"pais" : "CL",
+		"ultimo_acceso" : null
+	},
+	{
+		"id" : 16,
+		"nombre" : "marta",
+		"apellido" : null,
+		"fecha_nacimiento" : null,
+		"apodo" : "marta1",
+		"pais" : "CL",
+		"ultimo_acceso" : null
+	},
+	{
+		"id" : 17,
+		"nombre" : "marta",
+		"apellido" : null,
+		"fecha_nacimiento" : null,
+		"apodo" : "marta2",
+		"pais" : "CL",
+		"ultimo_acceso" : null
+	},
+	{
+		"id" : 18,
+		"nombre" : "marta",
+		"apellido" : null,
+		"fecha_nacimiento" : null,
+		"apodo" : "marta3",
+		"pais" : "CL",
+		"ultimo_acceso" : null
+	}
+]}
